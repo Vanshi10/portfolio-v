@@ -1,0 +1,242 @@
+'use client'
+
+/**
+ * Background ambience — continuous chill/lofi radio.
+ *
+ * Played through a plain `<audio>` element rather than Web Audio. That is deliberate: an
+ * `<audio>` element can play a cross-origin stream with no CORS headers at all, whereas routing
+ * one through an AudioContext requires `crossOrigin` and CORS on the server, which these
+ * stations do not send. The trade is that ambience can't share the synth's filter bus — fine,
+ * since it is already mastered music.
+ *
+ * Station choice is not arbitrary. SomaFM was the obvious pick and had to be dropped: it returns
+ * 403 to any request carrying a `Referer`, which is deliberate hotlink protection, and every
+ * browser page sends one. `referrerpolicy="no-referrer"` would defeat it, but that is evading a
+ * restriction they set on purpose. Every station below was verified twice: 200/206 audio/mpeg with a
+ * real browser Referer, and then actually loaded in Chrome (`readyState > 0`, no media error).
+ * `stream.laut.fm` passed the first check and failed the second — curl is not enough here. The playing station is always named in the UI.
+ */
+
+export interface Station {
+  id: string
+  label: string
+  blurb: string
+  url: string
+  loop?: boolean
+}
+
+const LOCAL_STATION: Station = {
+  id: 'canvas-loop',
+  label: 'Canvas Loop',
+  blurb: 'soft keys, built in',
+  url: '/audio/canvas-ambience.mp3',
+  loop: true,
+}
+
+export const STATIONS: readonly Station[] = [
+  LOCAL_STATION,
+  { id: 'chillhop', label: 'Chillhop', blurb: 'jazzy hip-hop instrumentals', url: 'https://ilm.stream35.radiohost.de/ilm_ilovechillhop_mp3-192' },
+  { id: 'reyfm', label: 'REYFM Lofi', blurb: 'mellow, beat-driven', url: 'https://listen.reyfm.de/lofi_128kbps.mp3' },
+  { id: 'plaza', label: 'Nightwave Plaza', blurb: 'vaporwave, late-night mall', url: 'https://radio.plaza.one/mp3' },
+  { id: 'isekoi', label: 'Chill Zone', blurb: 'anime-adjacent chill', url: 'https://public.isekoi-radio.com/listen/chill/radio.mp3' },
+]
+
+const KEY_ON = 'canvas.ambience'
+const KEY_STATION = 'canvas.station'
+const KEY_VOL = 'canvas.ambienceVolume'
+
+export type AmbienceState = {
+  playing: boolean
+  loading: boolean
+  station: Station
+  volume: number
+  error: string | null
+}
+
+let el: HTMLAudioElement | null = null
+let playbackRequest = 0
+let state: AmbienceState = {
+  playing: false,
+  loading: false,
+  station: STATIONS[0],
+  volume: 0.5,
+  error: null,
+}
+let loaded = false
+const listeners = new Set<() => void>()
+
+const emit = () => {
+  for (const l of listeners) l()
+}
+const set = (patch: Partial<AmbienceState>) => {
+  state = { ...state, ...patch }
+  emit()
+}
+
+function element(): HTMLAudioElement {
+  if (el) return el
+  el = new Audio()
+  el.preload = 'none'
+  /*
+   * Kept in the document rather than floating as a detached object. A detached element plays
+   * fine, but nothing — devtools, the browser's media controls, or a test — can observe it,
+   * which is how a master-volume bug went unnoticed. `hidden` keeps it out of layout and off
+   * the accessibility tree.
+   */
+  el.hidden = true
+  el.setAttribute('aria-hidden', 'true')
+  document.body.appendChild(el)
+  el.volume = state.volume * master
+  const audio = el
+  audio.addEventListener('playing', () => {
+    if (!audio.paused && (state.playing || state.loading))
+      set({ playing: true, loading: false, error: null })
+  })
+  audio.addEventListener('waiting', () => {
+    if (state.playing) set({ loading: true })
+  })
+  audio.addEventListener('error', () => {
+    if (!state.playing) return
+    if (state.station === LOCAL_STATION) {
+      set({ playing: false, loading: false, error: 'Station unavailable' })
+    } else {
+      void playAmbience(LOCAL_STATION)
+    }
+  })
+  return el
+}
+
+export function subscribeAmbience(l: () => void): () => void {
+  listeners.add(l)
+  return () => listeners.delete(l)
+}
+
+export function getAmbienceSnapshot(): AmbienceState {
+  if (!loaded) {
+    loaded = true
+    try {
+      const id = localStorage.getItem(KEY_STATION)
+      const savedVolume = localStorage.getItem(KEY_VOL)
+      const vol = savedVolume === null ? 0.5 : Number(savedVolume)
+      state = {
+        ...state,
+        station: STATIONS.find((s) => s.id === id) ?? STATIONS[0],
+        volume: Number.isFinite(vol) ? Math.min(1, Math.max(0, vol)) : 0.5,
+      }
+    } catch {
+      /* private mode */
+    }
+  }
+  return state
+}
+
+const SERVER: AmbienceState = {
+  playing: false,
+  loading: false,
+  station: STATIONS[0],
+  volume: 0.5,
+  error: null,
+}
+export const getAmbienceServerSnapshot = (): AmbienceState => SERVER
+
+export function stopAmbience(): void {
+  ++playbackRequest
+  set({ playing: false, loading: false, error: null })
+  if (el) {
+    el.pause()
+    el.removeAttribute('src')
+    el.load()
+  }
+  try {
+    localStorage.setItem(KEY_ON, 'off')
+  } catch {}
+}
+
+export async function playAmbience(station = state.station): Promise<void> {
+  const a = element()
+  const request = ++playbackRequest
+  try {
+    localStorage.setItem(KEY_STATION, station.id)
+    localStorage.setItem(KEY_ON, 'on')
+  } catch {}
+  const sources = station === LOCAL_STATION ? [station] : [station, LOCAL_STATION]
+  for (const source of sources) {
+    set({ station: source, playing: false, loading: true, error: null })
+    a.loop = Boolean(source.loop)
+    a.src = source.url
+    a.volume = state.volume * master
+    let timer: ReturnType<typeof setTimeout> | undefined
+    try {
+      await Promise.race([
+        a.play(),
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Station timed out')), 6000)
+        }),
+      ])
+      return
+    } catch (error) {
+      if (request !== playbackRequest) return
+      if (error instanceof Error && error.name === 'NotAllowedError') {
+        set({ playing: false, loading: false, error: 'Select Ambience to start playback' })
+        return
+      }
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+  a.pause()
+  set({ playing: false, loading: false, error: 'Could not start playback' })
+}
+
+/**
+ * Resume the last session's ambience.
+ *
+ * `play()` cannot be called on load: browsers require a user gesture, and calling it anyway
+ * just produces a rejected promise and a spurious error in the UI. So the intent is honoured on
+ * the *first* interaction of the visit instead — click, key or touch, whichever comes first.
+ */
+export function resumeAmbienceOnFirstGesture(): () => void {
+  let wanted = false
+  try {
+    wanted = localStorage.getItem(KEY_ON) === 'on'
+  } catch {
+    return () => {}
+  }
+  if (!wanted) return () => {}
+
+  const request = playbackRequest
+  const go = () => {
+    off()
+    if (request === playbackRequest) void playAmbience(getAmbienceSnapshot().station)
+  }
+  const off = () => {
+    window.removeEventListener('click', go)
+    window.removeEventListener('keydown', go)
+  }
+  window.addEventListener('click', go, { once: true })
+  window.addEventListener('keydown', go, { once: true })
+  return off
+}
+
+/** A different station from the current one, so "shuffle" always changes something. */
+export function shuffleStation(): Station {
+  const others = STATIONS.filter((s) => s.id !== state.station.id)
+  return others[Math.floor(Math.random() * others.length)] ?? STATIONS[0]
+}
+
+/** Master multiplier, owned by lib/audio so one control can scale both buses. */
+let master = 1
+export function setAmbienceMaster(m: number): void {
+  master = Math.min(1, Math.max(0, m))
+  if (el) el.volume = state.volume * master
+  emit()
+}
+
+export function setAmbienceVolume(v: number): void {
+  const volume = Math.min(1, Math.max(0, v))
+  if (el) el.volume = volume * master
+  set({ volume })
+  try {
+    localStorage.setItem(KEY_VOL, String(volume))
+  } catch {}
+}

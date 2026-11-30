@@ -1,0 +1,76 @@
+{
+  "jobs": [
+    {
+      "slug": "senior-project-lead",
+      "role": "Senior Project Lead",
+      "lede": "Led delivery across multiple AI data projects and helped grow the workforce to approximately 3,000 people.",
+      "highlights": [
+        "Worked directly with 100+ team leads and established reporting and accountability across teams.",
+        "Coordinated operational and technical teams around client requirements, quality and delivery expectations.",
+        "Improved workflows for attendance, leave, payouts and performance tracking."
+      ],
+      "stack": [
+        "Project Management",
+        "Process Management",
+        "Performance Tracking"
+      ]
+    },
+    {
+      "slug": "project-lead",
+      "role": "Project Lead",
+      "lede": "Coordinated daily project deployments and delivery across technical evaluations and AI data work.",
+      "highlights": [
+        "Translated changing requirements into priorities and aligned training, quality and delivery teams.",
+        "Monitored performance, quality and productivity while managing multiple projects."
+      ],
+      "stack": [
+        "Project Management",
+        "Team Coordination",
+        "Performance Tracking"
+      ],
+      "company": "Ethara AI"
+    },
+    {
+      "slug": "team-lead",
+      "role": "Team Lead",
+      "lede": "Built teams from the ground up and set up the training and reporting they needed to deliver.",
+      "highlights": [
+        "Onboarded and trained team members and leads.",
+        "Created routines for performance feedback, accountability and day-to-day operations."
+      ],
+      "stack": [
+        "Team Coordination",
+        "Process Management"
+      ]
+    },
+    {
+      "slug": "software-engineer",
+      "role": "Software Engineer",
+      "lede": "Started in software development and frontend design before moving into technical project delivery.",
+      "highlights": [
+        "Worked on software and frontend development and built the technical foundation for later evaluation work."
+      ],
+      "stack": [
+        "React",
+        "JavaScript"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Medi-Caps University",
+      "degree": "B.Tech in Computer Science Engineering",
+      "detail": "2020–2024 · CGPA 9.36"
+    },
+    {
+      "institution": "Kendriya Vidyalaya, Panna",
+      "detail": "Class XII: 93% · Class X: 86%"
+    }
+  ],
+  "awards": [
+    {
+      "title": "First place overall",
+      "event": "Hackathon / design-a-thon"
+    }
+  ]
+}

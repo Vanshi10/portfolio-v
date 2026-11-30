@@ -1,0 +1,131 @@
+[
+  {
+    "label": "Languages",
+    "tools": [
+      {
+        "name": "Python",
+        "logo": "/logos/python-original.svg"
+      },
+      {
+        "name": "TypeScript",
+        "logo": "/logos/Typescript.svg"
+      },
+      {
+        "name": "JavaScript",
+        "logo": "/logos/javascript-original.svg"
+      },
+      {
+        "name": "Java (Basic)",
+        "logo": "/logos/java-original.svg"
+      }
+    ]
+  },
+  {
+    "label": "Frameworks & Runtimes",
+    "tools": [
+      {
+        "name": "React",
+        "logo": "/logos/react-original.svg"
+      },
+      {
+        "name": "Next.js",
+        "logo": "/logos/nextjs-original.svg"
+      },
+      {
+        "name": "Node.js",
+        "logo": "/logos/nodejs-original.svg"
+      }
+    ]
+  },
+  {
+    "label": "Databases",
+    "tools": [
+      {
+        "name": "MySQL",
+        "logo": "/logos/mysql-original.svg"
+      }
+    ]
+  },
+  {
+    "label": "Cloud & DevOps",
+    "tools": [
+      {
+        "name": "Docker",
+        "logo": "/logos/docker-original.svg"
+      },
+      {
+        "name": "Git",
+        "logo": "/logos/git-original.svg"
+      },
+      {
+        "name": "AWS",
+        "logo": "/logos/amazonwebservices-original-wordmark.svg"
+      },
+      {
+        "name": "GitHub Actions",
+        "logo": "/logos/github-original.svg"
+      }
+    ]
+  },
+  {
+    "label": "AI Tools & Models",
+    "tools": [
+      {
+        "name": "ChatGPT"
+      },
+      {
+        "name": "Claude"
+      },
+      {
+        "name": "Gemini"
+      },
+      {
+        "name": "Cursor"
+      },
+      {
+        "name": "Nano Banana"
+      },
+      {
+        "name": "Seedance"
+      }
+    ]
+  },
+  {
+    "label": "Tools & Management",
+    "tools": [
+      {
+        "name": "Google Workspace"
+      },
+      {
+        "name": "Google Sheets"
+      },
+      {
+        "name": "Google Docs"
+      },
+      {
+        "name": "Google Slides"
+      },
+      {
+        "name": "Google Drive"
+      },
+      {
+        "name": "Microsoft Teams"
+      },
+      {
+        "name": "Workflow Automation"
+      },
+      {
+        "name": "Process Management"
+      },
+      {
+        "name": "Team Coordination"
+      },
+      {
+        "name": "Performance Tracking"
+      },
+      {
+        "name": "Project Management"
+      }
+    ]
+  }
+]

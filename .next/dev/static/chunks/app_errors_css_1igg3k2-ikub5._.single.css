@@ -1,0 +1,45 @@
+/* [project]/app/errors.css [app-client] (css) */
+.site[data-error-page] {
+  min-height: 100svh;
+}
+
+.site .errpage__links {
+  max-width: 26rem;
+  margin-top: clamp(1.75rem, 5vh, 2.5rem);
+}
+
+.site .errpage__links button {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-chip);
+  min-height: 44px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s var(--ease-out), transform .18s var(--ease-out);
+  background: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  padding-inline: .9rem;
+  font-weight: 500;
+  display: inline-flex;
+}
+
+.site .errpage__links button:hover {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  transform: translate(-1px, -1px);
+}
+
+.site .errpage__ref {
+  color: var(--ink-subtle);
+  margin-top: 1.25rem;
+  font-size: .8125rem;
+}
+
+.site .errpage__ref code {
+  font-size: inherit;
+  color: var(--ink-muted);
+}
+
+/*# sourceMappingURL=app_errors_css_1igg3k2-ikub5._.single.css.map*/

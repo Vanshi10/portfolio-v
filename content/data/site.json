@@ -1,0 +1,126 @@
+{
+  "openTo": "",
+  "headline": {
+    "lead": "Technology,",
+    "emphasis": "AI & Operations Leader",
+    "tail": ""
+  },
+  "seeWork": "See the work",
+  "toDesk": "Explore the canvas",
+  "toDeskBadge": "Desktop",
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "work": "Work",
+    "contact": "Contact",
+    "desk": "The desk",
+    "sectionsLabel": "Sections",
+    "topLabel": "Top of page",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "backToTop": "Back to top"
+  },
+  "resume": {
+    "short": "Résumé",
+    "long": " PDF ↓"
+  },
+  "theme": {
+    "toDark": "Switch to dark",
+    "toLight": "Switch to light"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Hi there!",
+    "portraitPending": "Portrait goes here",
+    "portraitAlt": "Vanshika Juneja"
+  },
+  "portraitEgg": {
+    "taps": 10,
+    "question": "What's 2 + 2?",
+    "inputLabel": "Your answer",
+    "submit": "Answer",
+    "wrong": "Nope. Try again.",
+    "dismiss": "Never mind",
+    "answers": [
+      "aloo",
+      "aalu"
+    ],
+    "caption": "sher bacha",
+    "hiddenAlt": "Vanshika Juneja, off duty",
+    "flipBack": "Flip back"
+  },
+  "skills": {
+    "eyebrow": "Toolbox",
+    "title": "What I work with"
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "title": "Career progression",
+    "indexLabel": "Roles",
+    "expand": "Show details",
+    "collapse": "Hide details"
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "title": "AI & Data Projects",
+    "lede": "Case studies in AI evaluation, data operations and technical delivery.",
+    "readMore": "Read the case study",
+    "shotPending": "No screenshot yet",
+    "frontendTitle": "Earlier work"
+  },
+  "credentials": {
+    "eyebrow": "Background",
+    "title": "Education and achievements",
+    "education": "Education",
+    "awards": "Awards",
+    "writing": "Writing",
+    "writingEmpty": "No articles published yet.",
+    "archiveEmpty": "No archive entries yet."
+  },
+  "closer": {
+    "eyebrow": "Contact",
+    "title": "Let’s get\nin touch.",
+    "body": "For conversations about AI operations, project delivery or working together, reach me by email or LinkedIn.",
+    "plainVersion": "Plain text version"
+  },
+  "door": {
+    "title": "Explore the interactive portfolio",
+    "body": "Open the canvas to browse my work in movable windows.",
+    "scores": "Play a few games or leave a note.",
+    "hidden": "Pan around to see what else you can find.",
+    "action": "Open the canvas",
+    "note": "Only Desktops supported. This place has a lot going on."
+  },
+  "footer": {
+    "note": "Thanks for scrolling all the way down :)",
+    "inspiredLead": "Inspired by",
+    "inspiredShell": "yevtam.com",
+    "inspiredShellUrl": "https://yevtam.com",
+    "inspiredShellFor": "(dock, cursor)",
+    "inspiredJoin": "and",
+    "inspiredSurface": "vanshika-juneja.xyz",
+    "inspiredSurfaceUrl": "https://www.vanshika-juneja.xyz/",
+    "inspiredSurfaceFor": "(type, borders, shadows)",
+    "inspiredRest": "Original portfolio and canvas by",
+    "originalCreator": "Vanshika Juneja",
+    "originalCreatorUrl": ""
+  },
+  "desk": {
+    "exit": "The site",
+    "tabSuffix": "the canvas"
+  },
+  "workPage": {
+    "allWork": "All work",
+    "home": "Home",
+    "indexTitle": "Selected Work",
+    "indexLede": "AI and data case studies alongside earlier frontend projects.",
+    "overview": "Project overview",
+    "frontendDetails": "Project details",
+    "whatItDoes": "How the work was delivered",
+    "builtWith": "Tools and skills",
+    "shots": "Screenshots",
+    "backToWork": "Back to all work"
+  },
+  "heroSupport": "Building teams, leading technology initiatives, and bringing ideas to life through people, processes and technology."
+}

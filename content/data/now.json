@@ -1,0 +1,15 @@
+{
+  "updated": "2026-11",
+  "lede": "What I’m exploring now.",
+  "items": [
+    {
+      "label": "Learning",
+      "what": "Exploring the intersection of technology, AI, product and leadership."
+    },
+    {
+      "label": "Focus",
+      "what": "How teams can deliver technical work with clearer processes and more consistent quality."
+    }
+  ],
+  "foot": "Inspired by the /now page movement started by Derek Sivers."
+}

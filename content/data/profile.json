@@ -1,0 +1,35 @@
+{
+  "profile": {
+    "name": "Vanshika Juneja",
+    "initials": "VJ",
+    "resumePdf": "/vanshika-juneja-resume.pdf",
+    "role": {
+      "prefix": "Technology,",
+      "emphasis": "AI & Operations Leader"
+    },
+    "location": "Gurugram, Haryana, India",
+    "availability": "",
+    "email": "vanshikaaaa1010@gmail.com",
+    "intro": "My journey has been shaped by learning, taking ownership and figuring things out along the way.",
+    "notes": [
+      "I started with a background in software development and frontend design, but over time, my work expanded into team leadership, project delivery and AI-related initiatives.",
+      "My early AI work included prompt engineering on Dolphin, Flamingo and Bulba. I wrote and refined prompts to guide generative AI systems toward the desired outputs.",
+      "I've had the opportunity to build and lead teams from the ground up, establish processes for training, performance, accountability and day-to-day operations, and help teams grow. Much of this involved starting with limited structure, understanding what was missing and finding practical ways to make things work better.",
+      "Alongside leadership, I've worked across a wide range of technology and AI projects, including RLHF, multimodal data, rubric-based evaluations, red teaming, code generation, code understanding and AI-assisted frontend development.",
+      "These experiences have given me exposure to different technologies, tools and ways of working, often requiring me to learn new concepts quickly and help teams deliver within tight timelines.",
+      "I enjoy working with people, building teams, setting up processes, coordinating technical projects and exploring new technologies. I like being involved in turning an idea into something real.",
+      "I'm continuously learning and exploring the space between technology, AI, product and leadership. I want to keep growing, take on meaningful challenges and contribute to work that makes a difference.",
+      "At university, I was Operations Head for MU-GDSC in 2022, Management Executive for MU-ACM, and Dance Executive for the Cultural Club. I took part in college cultural festivals and helped manage technical events.",
+      "Outside technology, I’m a professional Kathak dancer. I graduated from Prayag Sangeet Samiti in 2019 and taught dance for one year. I also enjoy technical and creative writing, public speaking, volunteering and event management."
+    ],
+    "deskWelcome": "Welcome to my canvas. Open Experience or AI & Data Projects to explore my work.",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://in.linkedin.com/in/vanshika-juneja-11a194212"
+      }
+    ],
+    "portrait": "/pfp/vanshika-juneja.jpeg"
+  },
+  "headlineStats": []
+}
