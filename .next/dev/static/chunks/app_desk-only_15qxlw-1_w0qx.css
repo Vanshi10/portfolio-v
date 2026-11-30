@@ -1,0 +1,65 @@
+/* [project]/app/desk-only.css [app-client] (css) */
+.deskonly {
+  max-width: 34rem;
+  min-height: 100svh;
+  color: var(--ink);
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 7vw, 3rem);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  display: flex;
+}
+
+.deskonly__eyebrow {
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin: 0;
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+.deskonly h1 {
+  letter-spacing: -.03em;
+  margin: 0;
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.deskonly p {
+  margin: 0;
+}
+
+.deskonly__body {
+  color: var(--ink-muted);
+}
+
+.deskonly__try {
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 0 var(--border);
+  padding: 1rem 1.1rem;
+}
+
+.deskonly__back {
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  min-height: 48px;
+  color: var(--accent-ink);
+  box-shadow: 4px 4px 0 0 var(--border);
+  align-items: center;
+  gap: .5rem;
+  padding-inline: 1.15rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+}
+
+/*# sourceMappingURL=app_desk-only_15qxlw-1_w0qx.css.map*/
