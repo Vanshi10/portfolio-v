@@ -23,7 +23,6 @@ import { storeIsLive } from '@/lib/store'
 import {
   aiProjects,
   apps,
-  awards,
   detailPalette,
   education,
   frontendProjects,
@@ -264,15 +263,6 @@ export async function buildCards(): Promise<CardDef[]> {
           <span>
             <span className="ttl">{e.institution}</span>
             <span className="sub">{[e.degree, e.detail].filter(Boolean).join(' · ')}</span>
-          </span>
-        </div>
-      ))}
-      {awards.map((award) => (
-        <div className="item" key={award.event}>
-          <span className="yr">{site.credentials.awards}</span>
-          <span>
-            <span className="ttl">{award.title}</span>
-            <span className="sub">{award.event}</span>
           </span>
         </div>
       ))}

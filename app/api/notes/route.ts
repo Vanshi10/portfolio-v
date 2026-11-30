@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import { addNote, allow, bucketFor, listNotes, type Note } from '@/lib/store'
+import { addNote, allow, bucketFor, listNotes, notesStorageAvailable, type Note } from '@/lib/store'
 
 /**
  * The notes wall.
@@ -18,7 +18,12 @@ const MAX_NAME = 24
 
 export async function GET() {
   const notes = await listNotes()
+  if (!notes) return unavailable()
   return NextResponse.json({ notes })
+}
+
+function unavailable() {
+  return NextResponse.json({ error: 'notes storage unavailable' }, { status: 503 })
 }
 
 export async function POST(request: Request) {
@@ -51,6 +56,8 @@ export async function POST(request: Request) {
   const who =
     typeof name === 'string' && name.trim() ? name.trim().slice(0, MAX_NAME) : 'anon'
 
+  if (!notesStorageAvailable) return unavailable()
+
   // x-forwarded-for is a comma-separated chain; the client is the first entry
   const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
   if (!(await allow(await bucketFor(ip)))) {
@@ -58,6 +65,6 @@ export async function POST(request: Request) {
   }
 
   const note: Note = { id: crypto.randomUUID(), text: clean, name: who, at: Date.now() }
-  await addNote(note)
+  if (!(await addNote(note))) return unavailable()
   return NextResponse.json({ ok: true, note })
 }

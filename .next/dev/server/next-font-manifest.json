@@ -1,10 +1,12 @@
 {
   "app": {
-    "[project]/app/canvas/page": [
-      "static/media/space_grotesk_latin-s.p.2cyn07wtgehh0.woff2"
+    "[project]/app/_not-found/page": [
+      "static/media/space_grotesk_latin-s.p.2cyn07wtgehh0.woff2",
+      "static/media/plus_jakarta_sans-s.p.0qnuojqj60ziw.ttf"
     ],
     "[project]/app/page": [
-      "static/media/space_grotesk_latin-s.p.2cyn07wtgehh0.woff2"
+      "static/media/space_grotesk_latin-s.p.2cyn07wtgehh0.woff2",
+      "static/media/plus_jakarta_sans-s.p.0qnuojqj60ziw.ttf"
     ]
   },
   "appUsingSizeAdjust": true,

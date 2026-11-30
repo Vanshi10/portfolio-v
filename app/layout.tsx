@@ -27,6 +27,13 @@ const spaceGrotesk = localFont({
   display: 'swap',
 })
 
+const plusJakartaSans = localFont({
+  src: './fonts/plus-jakarta-sans.ttf',
+  weight: '200 800',
+  variable: '--font-plus-jakarta-sans',
+  display: 'swap',
+})
+
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -71,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme={DEFAULT_THEME}
-      className={spaceGrotesk.variable}
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
       suppressHydrationWarning
     >
       <head>

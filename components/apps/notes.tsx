@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 
 import { useMeasuring } from '@/components/desktop/measuring-context'
 import { NAME_MAX, NOTE_MAX, notesCopy } from '@/content/notes'
@@ -27,6 +27,27 @@ function ago(at: number): string {
 }
 
 type Status = 'idle' | 'posting' | 'error' | 'limited'
+const draftKey = 'canvas.notes-draft'
+
+function readDraft() {
+  try {
+    return localStorage.getItem(draftKey)?.slice(0, NOTE_MAX) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function writeDraft(text: string) {
+  try {
+    if (text) localStorage.setItem(draftKey, text)
+    else localStorage.removeItem(draftKey)
+  } catch {
+    // The field still works for the current session when storage is blocked.
+  }
+}
+
+const subscribeDraft = () => () => {}
+const emptyDraft = () => ''
 
 /**
  * A public wall anyone can post to.
@@ -40,7 +61,10 @@ type Status = 'idle' | 'posting' | 'error' | 'limited'
 export function NotesWall() {
   const measuring = useMeasuring()
   const [notes, setNotes] = useState<Note[] | null>(null)
-  const [text, setText] = useState('')
+  const [readFailed, setReadFailed] = useState(false)
+  const storedDraft = useSyncExternalStore(subscribeDraft, measuring ? emptyDraft : readDraft, emptyDraft)
+  const [draft, setDraft] = useState<string | null>(null)
+  const text = draft ?? storedDraft
   const [name, setName] = useState('')
   const [hp, setHp] = useState('')
   const [status, setStatus] = useState<Status>('idle')
@@ -49,12 +73,15 @@ export function NotesWall() {
     if (measuring) return
     let live = true
     fetch('/api/notes')
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error('Notes unavailable')
+        return r.json()
+      })
       .then((d: { notes?: Note[] }) => {
         if (live) setNotes(d.notes ?? [])
       })
       .catch(() => {
-        if (live) setNotes([])
+        if (live) setReadFailed(true)
       })
     return () => {
       live = false
@@ -65,7 +92,7 @@ export function NotesWall() {
     async (e: React.FormEvent) => {
       e.preventDefault()
       const clean = text.trim()
-      if (!clean || status === 'posting') return
+      if (!clean || status === 'posting' || (notes === null && !readFailed)) return
       setStatus('posting')
       try {
         const res = await fetch('/api/notes', {
@@ -79,19 +106,25 @@ export function NotesWall() {
         }
         const data = (await res.json()) as { ok?: boolean; note?: Note }
         if (!res.ok || !data.ok) {
+          if (res.status === 503) setReadFailed(true)
           setStatus('error')
           return
         }
         // the honeypot path answers ok without a note; nothing to add in that case
-        if (data.note) setNotes((n) => [data.note!, ...(n ?? [])])
-        setText('')
+        if (data.note) {
+          const note = data.note
+          setNotes((n) => n ? [note, ...n.filter((entry) => entry.id !== note.id)] : [note])
+          setReadFailed(false)
+        }
+        setDraft('')
+        if (readDraft() === text) writeDraft('')
         setStatus('idle')
         play('click')
       } catch {
         setStatus('error')
       }
     },
-    [text, name, hp, status],
+    [text, name, hp, status, notes, readFailed],
   )
 
   const over = text.length > NOTE_MAX - 10
@@ -101,7 +134,12 @@ export function NotesWall() {
     <>
       <p className="lede">{notesCopy.lede}</p>
 
-      {notes === null ? (
+      {readFailed && notes === null ? (
+        <div className="notes__empty">
+          {notesCopy.unavailable}
+          <small>{notesCopy.savedDraft}</small>
+        </div>
+      ) : notes === null ? (
         <div className="notes__empty">{notesCopy.loading}</div>
       ) : notes.length === 0 ? (
         <div className="notes__empty">
@@ -126,7 +164,12 @@ export function NotesWall() {
         <textarea
           name="note"
           value={text}
-          onChange={(e) => setText(e.target.value.slice(0, NOTE_MAX))}
+          onChange={(e) => {
+            const value = e.target.value.slice(0, NOTE_MAX)
+            setDraft(value)
+            writeDraft(value)
+          }}
+          readOnly={busy}
           placeholder={notesCopy.placeholder}
           maxLength={NOTE_MAX}
           aria-label={notesCopy.placeholder}
@@ -155,7 +198,7 @@ export function NotesWall() {
           <span className={over ? 'compose__count over' : 'compose__count'}>
             {text.length}/{NOTE_MAX}
           </span>
-          <button className="btn" type="submit" disabled={busy || !text.trim()}>
+          <button className="btn" type="submit" disabled={busy || !text.trim() || (notes === null && !readFailed)}>
             {busy ? notesCopy.submitting : notesCopy.submit}
           </button>
         </div>

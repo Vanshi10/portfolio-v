@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from 'react'
 
 import { site } from '@/content'
-import { DEFAULT_THEME, themes } from '@/content/themes'
+import { DEFAULT_DARK_THEME, DEFAULT_THEME, themes } from '@/content/themes'
 import {
   getThemeServerSnapshot,
   getThemeSnapshot,
@@ -30,7 +30,7 @@ const isDark = (id: string) => themes.find((t) => t.id === id)?.dark ?? false
 
 /* Named rather than "first of each kind" — array order silently decided this once already. */
 const LIGHT_ID = DEFAULT_THEME
-const DARK_ID = themes.find((t) => t.id === 'tokyo-night')?.id ?? DEFAULT_THEME
+const DARK_ID = DEFAULT_DARK_THEME
 
 export function ThemeToggle() {
   const active = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot)

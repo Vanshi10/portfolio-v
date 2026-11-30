@@ -844,7 +844,7 @@ const __TURBOPACK__default__export__ = {
     },
     "credentials": {
         "eyebrow": "Background",
-        "title": "Education and achievements",
+        "title": "Education and writing",
         "education": "Education",
         "awards": "Awards",
         "writing": "Writing",

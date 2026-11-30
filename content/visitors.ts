@@ -61,5 +61,5 @@ export const visitors = {
   loading: 'Counting…',
   /** Shown when no shared store is configured, matching the contributions card's empty state. */
   empty: 'Counting is off right now',
-  emptyHint: 'This card needs the shared store. Everything else on the canvas works without it.',
+  emptyHint: 'Shared visitor counts are temporarily unavailable.',
 } as const

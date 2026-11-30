@@ -122,7 +122,7 @@ export const themes: readonly Theme[] = ([
     t('#282A36', '#21222C', '#F8F8F2', '#E2E2DC', '#BFC7E0', '#F1FA8C', '#282A36', '#F8F8F2', 'rgba(248,248,242,.07)') },
 
   { id: 'tokyo-night', label: 'Tokyo Night', dark: true, tokens:
-    t('#1A1B26', '#16161E', '#C0CAF5', '#A9B1D6', '#949EC8', '#E0AF68', '#1A1B26', '#C0CAF5', 'rgba(192,202,245,.07)') },
+    t('#1A1B26', '#16161E', '#C0CAF5', '#A9B1D6', '#949EC8', '#F3ACC9', '#1A1B26', '#C0CAF5', 'rgba(192,202,245,.07)') },
 
   { id: 'everforest', label: 'Everforest', dark: true, tokens:
     t('#2D353B', '#343F44', '#D3C6AA', '#C0B296', '#A5AC9E', '#DBBC7F', '#2D353B', '#D3C6AA', 'rgba(211,198,170,.07)') },
@@ -167,6 +167,7 @@ export const labThemes: readonly Theme[] = [
 export const allThemes: readonly Theme[] = [...themes, ...labThemes]
 
 export const DEFAULT_THEME = 'cream'
+export const DEFAULT_DARK_THEME = 'tokyo-night'
 
 /** Emitted into the document as one stylesheet. Themes are data; this is the only renderer. */
 export function themeCss(): string {

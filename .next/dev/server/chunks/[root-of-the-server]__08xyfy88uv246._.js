@@ -213,9 +213,8 @@ const isBotUA = (ua)=>!ua || BOT.test(ua);
  * CLAUDE.md holds this project to "no runtime dependencies beyond Next and React", and a Redis
  * SDK would be the first break. REST costs us nothing here — every operation is one round trip.
  *
- * With no credentials configured it falls back to an in-memory store and warns once. That keeps
- * `next build` and local dev working with no secrets, which matters because this is deployed
- * from a repo that has none checked in.
+ * With no credentials configured, local development falls back to memory. The production notes
+ * wall requires shared storage so it only acknowledges posts that can survive a server restart.
  */ __turbopack_context__.s([
     "VISITOR_DAYS",
     ()=>VISITOR_DAYS,
@@ -247,6 +246,8 @@ const isBotUA = (ua)=>!ua || BOT.test(ua);
     ()=>noteEventRejected,
     "noteRejected",
     ()=>noteRejected,
+    "notesStorageAvailable",
+    ()=>notesStorageAvailable,
     "recordEvents",
     ()=>recordEvents,
     "recordOpens",
@@ -263,6 +264,7 @@ const isBotUA = (ua)=>!ua || BOT.test(ua);
 const URL_ = process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
 const live = Boolean(URL_ && TOKEN);
+const notesStorageAvailable = live || ("TURBOPACK compile-time value", "development") !== 'production';
 /* ---------------------------------------------------------------- keys */ const K = {
     notes: 'canvas:notes',
     notesHidden: 'canvas:notes:hidden',
@@ -374,6 +376,8 @@ function fallbackWarning() {
     return m;
 }
 async function listNotes(limit = 60) {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
     if (!live) {
         fallbackWarning();
         return mem.notes.slice(0, limit);
@@ -390,13 +394,13 @@ async function listNotes(limit = 60) {
             K.notesHidden
         ])
     ]);
-    if (!raw) return [];
-    const blocked = new Set(hidden ?? []);
+    if (!Array.isArray(raw) || !Array.isArray(hidden)) return null;
+    const blocked = new Set(hidden);
     const out = [];
     for (const s of raw){
         try {
             const n = JSON.parse(s);
-            if (!blocked.has(n.id)) out.push(n);
+            if (n && typeof n.id === 'string' && typeof n.text === 'string' && typeof n.name === 'string' && typeof n.at === 'number' && Number.isFinite(new Date(n.at).getTime()) && !blocked.has(n.id)) out.push(n);
         } catch  {
         // a malformed entry is skipped rather than taking the whole wall down
         }
@@ -404,23 +408,27 @@ async function listNotes(limit = 60) {
     return out;
 }
 async function addNote(note) {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
     if (!live) {
         fallbackWarning();
         mem.notes.unshift(note);
         mem.notes.length = Math.min(mem.notes.length, NOTE_CAP);
-        return;
+        return true;
     }
-    await cmd([
+    const length = await cmd([
         'LPUSH',
         K.notes,
         JSON.stringify(note)
     ]);
+    if (typeof length !== 'number' || length < 1) return false;
     await cmd([
         'LTRIM',
         K.notes,
         0,
         NOTE_CAP - 1
     ]);
+    return true;
 }
 async function topScores(game, limit = 5) {
     if (!live) {
@@ -548,7 +556,7 @@ const NO_VISITORS = {
     countries: [],
     countryCount: 0,
     since: null,
-    live
+    live: false
 };
 /** UTC day stamp, `YYYY-MM-DD`. UTC so the series does not shift when the server region does. */ function utcDay(offsetDays = 0) {
     return new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
@@ -730,7 +738,7 @@ async function getVisitors() {
                 V.day(d)
             ])
     ]);
-    if (!out) return NO_VISITORS;
+    if (!out || out[0] == null || out[2] == null) return NO_VISITORS;
     const [unique, views, online, geo, since, ...daily] = out;
     const counts = {};
     for (const [code, n] of Object.entries(readHash(geo)))counts[code] = Number(n) || 0;

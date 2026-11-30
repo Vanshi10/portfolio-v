@@ -141,7 +141,7 @@ export function Dock({ entries, externals, openIds, onOpen, onHover }: Props) {
           */}
         <div
           className="dock__tray"
-          aria-hidden={!isOpen}
+          inert={!isOpen}
           /* every tile in here is a fixed size, so the open width is arithmetic, not a measurement */
           style={{ ['--n' as string]: entry.apps.length }}
         >

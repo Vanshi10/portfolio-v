@@ -444,7 +444,7 @@ var _s = __turbopack_context__.k.signature();
  * is a hydration mismatch. The server snapshot is the default, so first paint matches the markup.
  */ const isDark = (id)=>__TURBOPACK__imported__module__$5b$project$5d2f$content$2f$themes$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["themes"].find((t)=>t.id === id)?.dark ?? false;
 /* Named rather than "first of each kind" — array order silently decided this once already. */ const LIGHT_ID = __TURBOPACK__imported__module__$5b$project$5d2f$content$2f$themes$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DEFAULT_THEME"];
-const DARK_ID = __TURBOPACK__imported__module__$5b$project$5d2f$content$2f$themes$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["themes"].find((t)=>t.id === 'tokyo-night')?.id ?? __TURBOPACK__imported__module__$5b$project$5d2f$content$2f$themes$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DEFAULT_THEME"];
+const DARK_ID = __TURBOPACK__imported__module__$5b$project$5d2f$content$2f$themes$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DEFAULT_DARK_THEME"];
 function ThemeToggle() {
     _s();
     const active = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSyncExternalStore"])(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$theme$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["subscribeTheme"], __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$theme$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getThemeSnapshot"], __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$theme$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getThemeServerSnapshot"]);
@@ -1214,7 +1214,7 @@ const __TURBOPACK__default__export__ = {
     },
     "credentials": {
         "eyebrow": "Background",
-        "title": "Education and achievements",
+        "title": "Education and writing",
         "education": "Education",
         "awards": "Awards",
         "writing": "Writing",

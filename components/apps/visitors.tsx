@@ -110,6 +110,7 @@ function Chart({ daily, days }: { daily: number[]; days: string[] }) {
 export function Visitors({ configured }: { configured: boolean }) {
   const measuring = useMeasuring()
   const [stats, setStats] = useState<Stats | null>(null)
+  const [unavailable, setUnavailable] = useState(false)
 
   /*
    * Read through useSyncExternalStore rather than copied into state in an effect, which would
@@ -129,19 +130,30 @@ export function Visitors({ configured }: { configured: boolean }) {
    */
   useEffect(() => {
     if (measuring || !configured) return
-    let alive = true
-    fetch('/api/visitors')
-      .then((r) => r.json())
-      .then((d: Stats) => alive && setStats(d))
-      .catch(() => {
-        /* leave the skeleton up rather than claiming zero visitors */
-      })
+    const controller = new AbortController()
+    let refresh: ReturnType<typeof setTimeout>
+    const load = async () => {
+      try {
+        const response = await fetch('/api/visitors', { signal: controller.signal, cache: 'no-store' })
+        if (!response.ok) throw new Error('Visitor stats unavailable')
+        const data: Stats = await response.json()
+        if (controller.signal.aborted) return
+        setStats(data)
+        setUnavailable(!data.live)
+      } catch {
+        if (!controller.signal.aborted) setUnavailable(true)
+      } finally {
+        if (!controller.signal.aborted) refresh = setTimeout(load, 30_000)
+      }
+    }
+    void load()
     return () => {
-      alive = false
+      controller.abort()
+      clearTimeout(refresh)
     }
   }, [measuring, configured])
 
-  if (!configured || stats?.live === false) {
+  if (!configured || unavailable) {
     return (
       <div className="vis">
         <Empty />

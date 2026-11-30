@@ -23,6 +23,8 @@
  * than filtering them out of every list means no picker can forget to. `allThemes` is both, and
  * only `themeCss()` and the contrast check read it.
  */ __turbopack_context__.s([
+    "DEFAULT_DARK_THEME",
+    ()=>DEFAULT_DARK_THEME,
     "DEFAULT_THEME",
     ()=>DEFAULT_THEME,
     "allThemes",
@@ -143,7 +145,7 @@ const themes = [
         id: 'tokyo-night',
         label: 'Tokyo Night',
         dark: true,
-        tokens: t('#1A1B26', '#16161E', '#C0CAF5', '#A9B1D6', '#949EC8', '#E0AF68', '#1A1B26', '#C0CAF5', 'rgba(192,202,245,.07)')
+        tokens: t('#1A1B26', '#16161E', '#C0CAF5', '#A9B1D6', '#949EC8', '#F3ACC9', '#1A1B26', '#C0CAF5', 'rgba(192,202,245,.07)')
     },
     {
         id: 'everforest',
@@ -227,6 +229,7 @@ const allThemes = [
     ...labThemes
 ];
 const DEFAULT_THEME = 'cream';
+const DEFAULT_DARK_THEME = 'tokyo-night';
 function themeCss() {
     return allThemes.map(({ id, tokens: k })=>`[data-theme="${id}"]{` + [
             `--canvas-base:${k.canvas}`,

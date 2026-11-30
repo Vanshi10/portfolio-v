@@ -14,9 +14,8 @@
  * CLAUDE.md holds this project to "no runtime dependencies beyond Next and React", and a Redis
  * SDK would be the first break. REST costs us nothing here — every operation is one round trip.
  *
- * With no credentials configured it falls back to an in-memory store and warns once. That keeps
- * `next build` and local dev working with no secrets, which matters because this is deployed
- * from a repo that has none checked in.
+ * With no credentials configured, local development falls back to memory. The production notes
+ * wall requires shared storage so it only acknowledges posts that can survive a server restart.
  */
 
 import type { Rejection } from './ping'
@@ -25,6 +24,7 @@ import type { EventName } from './events'
 const URL_ = process.env.UPSTASH_REDIS_REST_URL
 const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN
 const live = Boolean(URL_ && TOKEN)
+export const notesStorageAvailable = live || process.env.NODE_ENV !== 'production'
 
 export interface Note {
   id: string
@@ -176,7 +176,8 @@ function dayMap(table: Map<string, Map<string, number>>, day: string): Map<strin
 
 /* ------------------------------------------------------------------ notes */
 
-export async function listNotes(limit = 60): Promise<Note[]> {
+export async function listNotes(limit = 60): Promise<Note[] | null> {
+  if (!notesStorageAvailable) return null
   if (!live) {
     fallbackWarning()
     return mem.notes.slice(0, limit)
@@ -185,13 +186,15 @@ export async function listNotes(limit = 60): Promise<Note[]> {
     cmd<string[]>(['LRANGE', K.notes, 0, limit - 1]),
     cmd<string[]>(['SMEMBERS', K.notesHidden]),
   ])
-  if (!raw) return []
-  const blocked = new Set(hidden ?? [])
+  if (!Array.isArray(raw) || !Array.isArray(hidden)) return null
+  const blocked = new Set(hidden)
   const out: Note[] = []
   for (const s of raw) {
     try {
       const n = JSON.parse(s) as Note
-      if (!blocked.has(n.id)) out.push(n)
+      if (n && typeof n.id === 'string' && typeof n.text === 'string' &&
+          typeof n.name === 'string' && typeof n.at === 'number' && Number.isFinite(new Date(n.at).getTime()) &&
+          !blocked.has(n.id)) out.push(n)
     } catch {
       // a malformed entry is skipped rather than taking the whole wall down
     }
@@ -199,15 +202,18 @@ export async function listNotes(limit = 60): Promise<Note[]> {
   return out
 }
 
-export async function addNote(note: Note): Promise<void> {
+export async function addNote(note: Note): Promise<boolean> {
+  if (!notesStorageAvailable) return false
   if (!live) {
     fallbackWarning()
     mem.notes.unshift(note)
     mem.notes.length = Math.min(mem.notes.length, NOTE_CAP)
-    return
+    return true
   }
-  await cmd(['LPUSH', K.notes, JSON.stringify(note)])
+  const length = await cmd<number>(['LPUSH', K.notes, JSON.stringify(note)])
+  if (typeof length !== 'number' || length < 1) return false
   await cmd(['LTRIM', K.notes, 0, NOTE_CAP - 1])
+  return true
 }
 
 /* ----------------------------------------------------------------- scores */
@@ -355,7 +361,7 @@ export interface Visitors {
   countryCount: number
   /** Epoch ms of the first recorded visit, or null before anyone has arrived. */
   since: number | null
-  /** False when no shared store is configured, so the card can say so instead of showing zeros. */
+  /** False when shared visitor counts are unavailable. */
   live: boolean
 }
 
@@ -368,7 +374,7 @@ const NO_VISITORS: Visitors = {
   countries: [],
   countryCount: 0,
   since: null,
-  live,
+  live: false,
 }
 
 /** UTC day stamp, `YYYY-MM-DD`. UTC so the series does not shift when the server region does. */
@@ -496,7 +502,7 @@ export async function getVisitors(): Promise<Visitors> {
     ['GET', V.since],
     ...days.map((d) => ['PFCOUNT', V.day(d)]),
   ])
-  if (!out) return NO_VISITORS
+  if (!out || out[0] == null || out[2] == null) return NO_VISITORS
 
   const [unique, views, online, geo, since, ...daily] = out
   const counts: Record<string, number> = {}

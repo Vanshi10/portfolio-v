@@ -1,0 +1,26 @@
+/* [project]/app/plusjakartasans_be1b874f.module.css [app-client] (css) */
+@font-face {
+  font-family: plusJakartaSans;
+  src: url("../media/plus_jakarta_sans-s.p.0qnuojqj60ziw.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 200 800;
+}
+
+@font-face {
+  font-family: plusJakartaSans Fallback;
+  src: local(Arial);
+  ascent-override: 98.16%;
+  descent-override: 20.99%;
+  line-gap-override: 0.0%;
+  size-adjust: 105.75%;
+}
+
+.plusjakartasans_be1b874f-module__khJ16W__className {
+  font-family: plusJakartaSans, plusJakartaSans Fallback;
+}
+
+.plusjakartasans_be1b874f-module__khJ16W__variable {
+  --font-plus-jakarta-sans: "plusJakartaSans", "plusJakartaSans Fallback";
+}
+
+/*# sourceMappingURL=app_plusjakartasans_be1b874f_module_css_1igg3k2-ikub5._.single.css.map*/

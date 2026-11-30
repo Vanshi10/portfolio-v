@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-import { DEFAULT_THEME, themes } from '@/content/themes'
+import { DEFAULT_DARK_THEME, DEFAULT_THEME, themes } from '@/content/themes'
 import { play } from '@/lib/audio'
 import {
   getThemeServerSnapshot,
@@ -26,13 +26,12 @@ import {
  */
 
 const LIGHT = themes.filter((t) => !t.dark)
-const DARK = themes.filter((t) => t.dark)
 
 /*
  * Named, not "the first of each in the list" — that silently meant Catppuccin Frappé for dark,
  * purely because of array order. Change these two lines to move where the switch lands.
  */
-const DARK_DEFAULT = DARK.find((t) => t.id === 'tokyo-night')?.id ?? DARK[0]?.id ?? DEFAULT_THEME
+const DARK_DEFAULT = DEFAULT_DARK_THEME
 const LIGHT_DEFAULT = LIGHT.find((t) => t.id === DEFAULT_THEME)?.id ?? LIGHT[0]?.id ?? DEFAULT_THEME
 
 const nameOf = (id: string) => themes.find((t) => t.id === id)?.label ?? id

@@ -561,6 +561,10 @@
   box-sizing: border-box;
 }
 
+h1, h2, h3, h4, h5, h6, .site .headline, .site .door__title, .card__name, .hero__role {
+  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+}
+
 html, body {
   overscroll-behavior: none;
   height: 100%;

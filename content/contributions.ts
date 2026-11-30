@@ -10,7 +10,7 @@ import { profile } from './profile.ts'
 const github = profile.links.find((link) => link.label === 'GitHub')?.href
 
 export const contributions = {
-  login: github?.match(/^https:\/\/github\.com\/([\w-]+)\/?$/i)?.[1] ?? '',
+  login: github?.match(/^https:\/\/github\.com\/([\w-]+)\/?$/i)?.[1] ?? 'Vanshi10',
   /** `{total}` is replaced with the real number. */
   lede: '{total} contributions in the last year.',
   /** Shown when there is no token configured, or GitHub is unreachable. */

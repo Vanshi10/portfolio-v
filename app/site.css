@@ -1066,7 +1066,7 @@
 
 /* ---------- credentials ---------- */
 .site .creds:has(> :only-child) { grid-template-columns: minmax(0, 28rem); }
-.site .creds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.site .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .site .cred {
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-card);

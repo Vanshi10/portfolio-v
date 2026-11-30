@@ -13,6 +13,8 @@ export const notesCopy = {
   empty: 'Nothing here yet',
   emptyHint: 'Be the first to pin a note.',
   loading: 'Reading the wall…',
+  unavailable: 'The shared notes wall is unavailable right now.',
+  savedDraft: 'Your draft stays in this browser.',
   error: "That didn't post. Try again in a moment.",
   rateLimited: 'Easy — give it a minute before the next one.',
   anon: 'anon',

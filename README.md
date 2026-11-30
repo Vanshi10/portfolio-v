@@ -42,5 +42,3 @@ EDIT_DEV_FAKE=1 npm run dev     # the same, with a signed-in /edit over an in-me
 ```
 
 Build, lint, tests and the other checks are listed under [Commands in CLAUDE.md](CLAUDE.md#commands).
-# portfolio-v
-# portfolio-v

@@ -3,7 +3,6 @@ import Link from 'next/link'
 
 import {
   aiProjects,
-  awards,
   education,
   frontendProjects,
   headlineStats,
@@ -351,7 +350,7 @@ export function Work() {
 }
 
 export function Credentials() {
-  if (!education.length && !awards.length && !posts.length) return null
+  if (!education.length && !posts.length) return null
 
   return (
     <section>
@@ -370,20 +369,6 @@ export function Credentials() {
                     <b>{e.institution}</b>
                     {e.degree ? <span>{e.degree}</span> : null}
                     <span>{e.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          {awards.length ? (
-            <div className="cred reveal">
-              <h3>{site.credentials.awards}</h3>
-              <ul>
-                {awards.map((a) => (
-                  <li key={a.event}>
-                    <b>{a.title}</b>
-                    <span>{a.event}</span>
                   </li>
                 ))}
               </ul>
