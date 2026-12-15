@@ -164,12 +164,12 @@
     "tag": "Earlier work",
     "lede": "A look back at the websites and interfaces I worked on before moving into technical project delivery and AI operations.",
     "highlights": [
-      "**AlgoAlchemy.** Frontend development with Next.js, React, Styled Components and TypeScript, using Vercel.",
-      "**Diagnostics Hub.** Built static and dynamic pages in React.",
-      "**InstaLearn.** Contributed to the frontend and landing page of an AI-integrated learning platform.",
-      "**VogueEco.** Contributed to UI development, content curation and presentations. The frontend used React, Tailwind CSS and JavaScript.",
-      "**Book Store.** Built a bookstore website with HTML, CSS and JavaScript.",
-      "**Company Brand Website.** Developed the frontend with React, Styled Components and TypeScript."
+      "**AlgoAlchemy.** Frontend development with Next.js, React, Styled Components and TypeScript, using Vercel. [Live →](https://algo-alchemy.vercel.app/)",
+      "**Diagnostics Hub.** Built static and dynamic pages in React. [Live →](https://diagnosticsmaster.com/)",
+      "**InstaLearn.** Contributed to the frontend and landing page of an AI-integrated learning platform. [GitHub →](https://github.com/bjorn-uix/gurukul-web)",
+      "**VogueEco.** Contributed to UI development, content curation and presentations. The frontend used React, Tailwind CSS and JavaScript. [GitHub →](https://github.com/Nishantjain10/VogueEco)",
+      "**Book Store.** Built a bookstore website with HTML, CSS and JavaScript. [Live →](https://vanshikabook.netlify.app/)",
+      "**Company Brand Website.** Developed the frontend with React, Styled Components and TypeScript. [Live →](https://uixlabs.co)"
     ],
     "stack": []
   }
