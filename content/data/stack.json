@@ -15,7 +15,7 @@
         "logo": "/logos/javascript-original.svg"
       },
       {
-        "name": "Java (Basic)",
+        "name": "Java",
         "logo": "/logos/java-original.svg"
       }
     ]
@@ -62,7 +62,7 @@
         "logo": "/logos/amazonwebservices-original-wordmark.svg"
       },
       {
-        "name": "GitHub Actions",
+        "name": "GitHub",
         "logo": "/logos/github-original.svg"
       }
     ]
@@ -81,6 +81,15 @@
       },
       {
         "name": "Cursor"
+      },
+      {
+        "name": "Zed"
+      },
+      {
+        "name": "Orca"
+      },
+      {
+        "name": "OpenCode"
       },
       {
         "name": "Nano Banana"

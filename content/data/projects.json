@@ -140,7 +140,7 @@
     "tagline": "An AI chatbot built with Next.js, Groq and Neon Postgres.",
     "kind": "Product",
     "category": "frontend",
-    "year": 2025,
+    "year": 2026,
     "tag": "AI chatbot",
     "lede": "A full-stack AI chat app with multi-model support, Google OAuth, persistent chat history and file uploads.",
     "highlights": [
