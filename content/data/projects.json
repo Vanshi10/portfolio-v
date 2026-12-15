@@ -135,6 +135,27 @@
     ]
   },
   {
+    "slug": "vbot",
+    "name": "vbot",
+    "tagline": "An AI chatbot built with Next.js, Groq and Neon Postgres.",
+    "kind": "Product",
+    "category": "frontend",
+    "year": 2025,
+    "tag": "AI chatbot",
+    "lede": "A full-stack AI chat app with multi-model support, Google OAuth, persistent chat history and file uploads.",
+    "highlights": [
+      "**What it is.** A production-ready chatbot supporting multiple open-source LLMs via Groq — GPT OSS 120B, GPT OSS 20B and Qwen3.",
+      "**Stack.** Next.js 16 App Router, Auth.js v5 (credentials + Google OAuth), Neon serverless Postgres, Drizzle ORM, Vercel Blob, Tailwind CSS v4 and shadcn/ui.",
+      "**Features.** Streaming responses, persistent chat history, message voting, artifact previews, guest sessions and rate limiting.",
+      "**Deployment.** Deployed on Vercel with a serverless Postgres database and blob storage."
+    ],
+    "stack": [],
+    "links": [
+      { "label": "Live", "href": "https://vbot-navy.vercel.app/" },
+      { "label": "GitHub", "href": "https://github.com/Vanshi10/vbot" }
+    ]
+  },
+  {
     "slug": "earlier-frontend-projects",
     "name": "Earlier Frontend Projects",
     "tagline": "Six projects from my early frontend work.",
